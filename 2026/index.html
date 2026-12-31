@@ -158,8 +158,13 @@ main > .categories {
     max-width: 1200px;
 }
 
-.popup {
+.popup {    
+flex-direction: column;
+  align-items: center;
   width: min(440px, 90vw);
+  height: fit-content;                /* 내용만큼만 */
+  max-height: calc(100dvh - 24px);    /* 최대는 화면 높이 */
+  overflow: auto;                     /* 최후의 안전장치 */
   padding: 48px 28px 32px;
   box-sizing: border-box;
   text-align: center;
@@ -172,17 +177,27 @@ main > .categories {
   border-radius: 16px;
   box-shadow: 0 0 50px rgba(255,157,46,.3);
 
-  max-height: 85vh;
-  overflow-y: auto;
-  scrollbar-width: none;
-
   /* 닫힌 상태 */
   opacity: 0;
   transform: translateY(30px) scale(.92);
   transition: opacity .35s, transform .45s cubic-bezier(.34,1.4,.64,1),
               overlay .45s allow-discrete, display .45s allow-discrete;
+
 }
-.popup[open] { opacity: 1; transform: none; }
+.popup[open] { 
+    opacity: 1; 
+    transform: none; 
+    display: flex;
+}
+.popup > * {
+  flex-shrink: 0;           /* 글과 버튼은 그대로 */
+}
+.popup > img {
+  flex-shrink: 1;           /* 이미지만 줄어듦 */
+  min-height: 80px;         /* 이보다 작아지지는 않음 */
+  max-width: 100%;
+  object-fit: contain;      /* 비율 유지, 잘리지 않음 */
+}
 @starting-style {                     /* 열릴 때의 시작 상태 */
   .popup[open] { opacity: 0; transform: translateY(30px) scale(.92); }
 }
@@ -201,7 +216,7 @@ main > .categories {
 .popup h2:focus {outline:none;}
 .popup h2 {
   margin: 0;
-  font-family: "IBM Plex Sans KR", serif;
+  font-family: 'Gowun Batang', serif;
   font-size: 2.4rem;
   font-weight: 400;
   color: #f3dfa8;
@@ -217,9 +232,6 @@ main > .categories {
               center / 100% 1px no-repeat;
 }
 .popup p { line-height: 1.8; }
-.popup img{
-    width:100%;
-}
 .pupup h4 {
     margin-top:0;
 }
@@ -277,6 +289,7 @@ main > .categories {
   <img src="https://movie-phinf.pstatic.net/20260710_299/1783652367310hcysq_JPEG/movie_image.jpg">
   <p>극장에서 이만큼 즐거웠던 거 정말 오랜만이야…</p>
   <form method="dialog">
+    <button class="popup-close">닫기</button>
   </form>
 </dialog>
 
@@ -312,7 +325,8 @@ main > .categories {
 <dialog id="popup-show" class="popup">
 <h4 tabindex="-1" autofocus>올해의 예능</h4>
   <h2>데블스 플랜 3</h2>
-  <p>서바이벌 프로 원래 안 보는데 한 여자때문에 봤다가 유배지에 발목이 잡혔다… 나는 사랑한다 팀유배지를</p>
+  <img src="https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2026/10/13/8fd5db3b-19e1-460f-bce5-4992abe33839.jpg">
+  <p>오직 한 여자를 보기 위해 시작했다가<br>유배지에서 일주일을 갇혀 살았다...</p>
   <form method="dialog">
     <button class="popup-close">닫기</button>
   </form>
@@ -330,7 +344,8 @@ main > .categories {
 <dialog id="popup-person" class="popup">
 <h4 tabindex="-1" autofocus>올해의 섹시다이너마이트</h4>
   <h2>정커퀸</h2>
-  <p>예? 나온지 한참 됐는데 뭔소리냐고요? 제가 올해에 시네마틱을 처음 봤거든요. </p>
+  <img src="https://pbs.twimg.com/media/FVEldbLUYAITueF.jpg:large">
+  <p>예? 나온지 한참 됐는데 뭔소리냐고요?<br>제가 올해에 시네마틱을 처음 봤거든요..ㅎㅎ </p>
   <form method="dialog">
     <button class="popup-close">닫기</button>
   </form>
@@ -386,11 +401,11 @@ main > .categories {
 
 <dialog id="popup-video" class="popup">
 <h4 tabindex="-1" autofocus>올해의 영상</h4>
-  <h2>올해의 영상</h2>
-  <p>여기에 내용을 넣으세요.</p>
+  <h2>오버워치의 여자들</h2>
   <div class="video">
   <iframe src="https://www.youtube.com/embed/FOC02qVjj_o?si=AmcUQLJz888uCWRs" title="오버워치의 여자들" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
+  <p>제가 만들었지만 너무 잘 만든거 같애욤 ㅎㅎ</p>
   <form method="dialog">
     <button class="popup-close">닫기</button>
   </form>
