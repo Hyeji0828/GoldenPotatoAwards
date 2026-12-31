@@ -93,6 +93,7 @@
   text-align: center;
   background-color: rgba(158, 158, 158, 0.3);
   display:flow-root;
+  padding-bottom: 4rem;
 }
 
 .social-icon{
@@ -152,10 +153,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    align-content: center;
     margin : 2rem;
+    min-height: 10vh;
+    cursor: pointer;
 }
 .category {
-    font-family: "IBM Plex Sans KR", sans-serif;
+    font-family: "Instrument Serif", serif;
     margin-top: 0;
   text-shadow: 0 0 8px rgba(255, 223, 186, 0.7);
     color:#fff4e0;
@@ -164,6 +168,95 @@
     display:flex;
     flex-wrap:wrap;
     justify-content: center;
+}
+
+.popup {
+  width: min(440px, 90vw);
+  padding: 48px 28px 32px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #e9e0c8;
+  font-family: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0, rgba(255,215,130,.28), transparent),
+    #1a0f0d;
+  border: 1px solid rgba(212,189,124,.6);
+  border-radius: 16px;
+  box-shadow: 0 0 50px rgba(255,157,46,.3);
+
+  /* 닫힌 상태 */
+  opacity: 0;
+  transform: translateY(30px) scale(.92);
+  transition: opacity .35s, transform .45s cubic-bezier(.34,1.4,.64,1),
+              overlay .45s allow-discrete, display .45s allow-discrete;
+}
+.popup[open] { opacity: 1; transform: none; }
+@starting-style {                     /* 열릴 때의 시작 상태 */
+  .popup[open] { opacity: 0; transform: translateY(30px) scale(.92); }
+}
+
+.popup::backdrop {
+  background: rgba(0,0,0,0);
+  transition: background .4s, overlay .45s allow-discrete, display .45s allow-discrete;
+}
+.popup[open]::backdrop {
+  background: rgba(5,3,2,.75);
+  backdrop-filter: blur(5px);
+}
+@starting-style {
+  .popup[open]::backdrop { background: rgba(0,0,0,0); }
+}
+
+.popup h2 {
+  margin: 0;
+  font-family: 'Instrument Serif', 'Nanum Myeongjo', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: #f3dfa8;
+  text-shadow: 0 0 14px rgba(255,157,46,.7);
+}
+.popup h2::after {                    /* 제목 아래 장식선 */
+  content: "✦";
+  display: block;
+  width: 160px;
+  margin: 8px auto 0;
+  font-size: .9rem;
+  background: linear-gradient(90deg, transparent, #d4bd7c, transparent)
+              center / 100% 1px no-repeat;
+}
+.popup p { line-height: 1.8; }
+
+.pupup h4 {
+    margin-top:0;
+}
+
+.popup-close {
+  margin-top: 20px;
+  padding: 10px 32px;
+  font: inherit;
+  color: #1a0f0d;
+  background: linear-gradient(100deg, #f3dfa8, #c59f55);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: box-shadow .3s;
+}
+.popup-close:hover { box-shadow: 0 0 18px rgba(255,157,46,.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  .popup, .popup::backdrop { transition: none; }
+}
+
+.video {
+  width: min(800px, 100%);
+  margin: 0 auto;
+}
+.video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;    /* 화면에 맞춰 비율 유지 */
+  border: 0;
+  border-radius: 12px;
 }
 
 </style>
@@ -176,59 +269,153 @@
 
 <div class="categories">
 
-<div class="category-wrap">
-<a href="awards.html">
-  <img class="trophy" src="/src/logo.png" style="width: 10rem;">
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-film">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
     <div class="podium">
         <h3 class="category">올해의 영화</h3>
     </div>
-</a>
+</span>
 </div>
+<dialog id="popup-film" class="popup">
+<h4>올해의 영화</h4>
+  <h2>호프</h2>
+  <p>극장에서 이만큼 즐거웠던 거 정말 오랜만이야…</p>
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
 
-<div class="category-wrap">
-<a href="awards.html">
-  <img class="trophy" src="/src/logo.png" style="width: 10rem;">
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-drama">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
     <div class="podium">
         <h3 class="category">올해의 드라마</h3>
     </div>
-</a>
+</span>
 </div>
 
-<div class="category-wrap">
-<a href="awards.html">
-  <img class="trophy" src="/src/logo.png" style="width: 10rem;">
+<dialog id="popup-drama" class="popup">
+<h4>올해의 드라마</h4>
+  <h2>더 바디</h2>
+  <p>연출, 사운드, 캐릭터 다 좋고 재미도 있지만 정말 잘 만들었다. 사고치는 건 데리걸스가 더 심한거 같은데 진짜 심각하게 보게되네.</p>
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
+
+
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-show">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
     <div class="podium">
         <h3 class="category">올해의 예능</h3>
     </div>
-</a>
+</span>
 </div>
 
-<div class="category-wrap">
-<a href="awards.html">
-  <img class="trophy" src="/src/logo.png" style="width: 10rem;">
+<dialog id="popup-show" class="popup">
+<h4>올해의 예능</h4>
+  <h2>데블스 플랜 3</h2>
+  <p>서바이벌 프로 원래 안 보는데 한 여자때문에 봤다가 유배지에 발목이 잡혔다… 나는 사랑한다 팀유배지를</p>
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
+
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-person">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
+    <div class="podium">
+        <h3 class="category">올해의 인물</h3>
+    </div>
+</span>
+</div>
+
+<dialog id="popup-person" class="popup">
+<h4>올해의 섹시다이너마이트</h4>
+  <h2>정커퀸</h2>
+  <p>예? 나온지 한참 됐는데 뭔소리냐고요? 제가 올해에 시네마틱을 처음 봤거든요. </p>
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
+
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-book">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
     <div class="podium">
         <h3 class="category">올해의 책</h3>
     </div>
-</a>
+</span>
 </div>
 
-<div class="category-wrap">
-<a href="awards.html">
-  <img class="trophy" src="/src/logo.png" style="width: 10rem;">
+<dialog id="popup-book" class="popup">
+<h4>올해의 책 - 소설 부문</h4>
+  <h2>작별하지 않는다</h2>
+
+<h4>올해의 책 - 인문 부문</h4>
+  <h2>낭만적 우정과 무가치한 연애들</h2>
+
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
+
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-album">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
     <div class="podium">
         <h3 class="category">올해의 앨범</h3>
     </div>
-</a>
+</span>
 </div>
 
-<div class="category-wrap">
-<a href="awards.html">
-  <img class="trophy" src="/src/logo.png" style="width: 10rem;">
+<dialog id="popup-album" class="popup">
+  <h2>올해의 앨범</h2>
+  <p>여기에 내용을 넣으세요.</p>
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
+
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-video">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
+    <div class="podium">
+        <h3 class="category">올해의 영상</h3>
+    </div>
+</span>
+</div>
+
+<dialog id="popup-video" class="popup">
+  <h2>올해의 영상</h2>
+  <p>여기에 내용을 넣으세요.</p>
+  <div class="video">
+  <iframe src="https://www.youtube.com/embed/FOC02qVjj_o?si=AmcUQLJz888uCWRs" title="오버워치의 여자들" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
+
+<div class="category-wrap" role="button" tabindex="0" data-popup="popup-play">
+<span>
+    <img class="trophy" src="/GoldenPotatoAwards/src/logo.png" style="width: 10rem;">
     <div class="podium">
         <h3 class="category">올해의 플레이</h3>
     </div>
-</a>
+</span>
 </div>
+
+<dialog id="popup-play" class="popup">
+  <h2>올해의 플레이</h2>
+  <p>아이헨발데 대첩</p>
+  
+  <form method="dialog">
+    <button class="popup-close">닫기</button>
+  </form>
+</dialog>
 
 </div>
 
@@ -372,6 +559,33 @@
   }
   requestAnimationFrame(loop);
 })();
+
+document.querySelectorAll('[data-popup]').forEach(el => {
+    const open = () => document.getElementById(el.dataset.popup).showModal();
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
+  // 모든 팝업: 바깥의 어두운 부분을 누르면 닫기
+  document.querySelectorAll('.popup').forEach(popup => {
+    popup.addEventListener('click', e => {
+      const r = popup.getBoundingClientRect();
+      const outside = e.clientX < r.left || e.clientX > r.right ||
+                      e.clientY < r.top || e.clientY > r.bottom;
+      if (e.target === popup && outside) popup.close();
+    });
+  });
+
+  document.querySelectorAll('.popup').forEach(p => {
+  p.addEventListener('close', () => {
+    p.querySelectorAll('iframe').forEach(f => f.src = f.src);  // 다시 불러와 정지
+  });
+});
 </script>
 </body>
 </html>
