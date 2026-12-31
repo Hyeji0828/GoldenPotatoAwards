@@ -172,6 +172,10 @@ main > .categories {
   border-radius: 16px;
   box-shadow: 0 0 50px rgba(255,157,46,.3);
 
+  max-height: 85vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+
   /* 닫힌 상태 */
   opacity: 0;
   transform: translateY(30px) scale(.92);
@@ -194,7 +198,7 @@ main > .categories {
 @starting-style {
   .popup[open]::backdrop { background: rgba(0,0,0,0); }
 }
-
+.popup h2:focus {outline:none;}
 .popup h2 {
   margin: 0;
   font-family: "IBM Plex Sans KR", serif;
@@ -213,7 +217,9 @@ main > .categories {
               center / 100% 1px no-repeat;
 }
 .popup p { line-height: 1.8; }
-
+.popup img{
+    width:100%;
+}
 .pupup h4 {
     margin-top:0;
 }
@@ -250,7 +256,7 @@ main > .categories {
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Cherish&family=Darumadrop+One&family=Freckle+Face&family=IBM+Plex+Sans+KR&family=Instrument+Serif:ital@0;1&family=Jua&family=Libre+Barcode+128+Text&family=Noto+Sans+KR:wght@100..900&family=Rubik+Glitch&family=Rubik+Puddles&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Cherish&family=Darumadrop+One&family=Freckle+Face&family=Gowun+Batang&family=IBM+Plex+Sans+KR&family=Instrument+Serif:ital@0;1&family=Jua&family=Libre+Barcode+128+Text&family=Nanum+Myeongjo&family=Noto+Sans+KR:wght@100..900&family=Rubik+Glitch&family=Rubik+Puddles&display=swap" rel="stylesheet">
 <canvas id="grain-bg" aria-hidden="true"></canvas>
 <main class="main">
 <p class="glow-title pinned"><a href="/GoldenPotatoAwards/index.html">Golden<br>Potato<br>Awards</a></p>
@@ -266,11 +272,11 @@ main > .categories {
 </span>
 </div>
 <dialog id="popup-film" class="popup">
-<h4>올해의 영화</h4>
+<h4 tabindex="-1" autofocus>올해의 영화</h4>
   <h2>호프</h2>
+  <img src="https://movie-phinf.pstatic.net/20260710_299/1783652367310hcysq_JPEG/movie_image.jpg">
   <p>극장에서 이만큼 즐거웠던 거 정말 오랜만이야…</p>
   <form method="dialog">
-    <button class="popup-close">닫기</button>
   </form>
 </dialog>
 
@@ -284,8 +290,9 @@ main > .categories {
 </div>
 
 <dialog id="popup-drama" class="popup">
-<h4>올해의 드라마</h4>
+<h4 tabindex="-1" autofocus>올해의 드라마</h4>
   <h2>더 바디</h2>
+  <img src="https://image.tmdb.org/t/p/original/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg">
   <p>연출, 사운드, 캐릭터 다 좋고 재미도 있지만 정말 잘 만들었다. 사고치는 건 데리걸스가 더 심한거 같은데 진짜 심각하게 보게되네.</p>
   <form method="dialog">
     <button class="popup-close">닫기</button>
@@ -303,7 +310,7 @@ main > .categories {
 </div>
 
 <dialog id="popup-show" class="popup">
-<h4>올해의 예능</h4>
+<h4 tabindex="-1" autofocus>올해의 예능</h4>
   <h2>데블스 플랜 3</h2>
   <p>서바이벌 프로 원래 안 보는데 한 여자때문에 봤다가 유배지에 발목이 잡혔다… 나는 사랑한다 팀유배지를</p>
   <form method="dialog">
@@ -321,7 +328,7 @@ main > .categories {
 </div>
 
 <dialog id="popup-person" class="popup">
-<h4>올해의 섹시다이너마이트</h4>
+<h4 tabindex="-1" autofocus>올해의 섹시다이너마이트</h4>
   <h2>정커퀸</h2>
   <p>예? 나온지 한참 됐는데 뭔소리냐고요? 제가 올해에 시네마틱을 처음 봤거든요. </p>
   <form method="dialog">
@@ -339,10 +346,10 @@ main > .categories {
 </div>
 
 <dialog id="popup-book" class="popup">
-<h4>올해의 책 - 소설 부문</h4>
+<h4 tabindex="-1" autofocus>올해의 소설</h4>
   <h2>작별하지 않는다</h2>
 
-<h4>올해의 책 - 인문 부문</h4>
+<h4>올해의 비소설</h4>
   <h2>낭만적 우정과 무가치한 연애들</h2>
 
   <form method="dialog">
@@ -360,6 +367,7 @@ main > .categories {
 </div>
 
 <dialog id="popup-album" class="popup">
+<h4 tabindex="-1" autofocus>올해의 앨범</h4>
   <h2>올해의 앨범</h2>
   <p>여기에 내용을 넣으세요.</p>
   <form method="dialog">
@@ -377,6 +385,7 @@ main > .categories {
 </div>
 
 <dialog id="popup-video" class="popup">
+<h4 tabindex="-1" autofocus>올해의 영상</h4>
   <h2>올해의 영상</h2>
   <p>여기에 내용을 넣으세요.</p>
   <div class="video">
@@ -397,6 +406,7 @@ main > .categories {
 </div>
 
 <dialog id="popup-play" class="popup">
+<h4 tabindex="-1" autofocus>올해의 플레이</h4>
   <h2>올해의 플레이</h2>
   <p>아이헨발데 대첩</p>
   
