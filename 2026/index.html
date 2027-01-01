@@ -216,7 +216,7 @@ flex-direction: column;
 .popup h2:focus {outline:none;}
 .popup h2 {
   margin: 0;
-  font-family: 'Gowun Batang', serif;
+  font-family: 'Instrument Serif','Gowun Batang', serif;
   font-size: 2.4rem;
   font-weight: 400;
   color: #f3dfa8;
@@ -263,6 +263,19 @@ flex-direction: column;
   aspect-ratio: 16 / 9;    /* 화면에 맞춰 비율 유지 */
   border: 0;
   border-radius: 12px;
+}
+.book-wrap{
+  display:flex;
+  flex-direction: row;
+}
+.album-wrap img{
+  width:200px;
+}
+.album-wrap h2{
+  font-size:2.4rem;
+}
+.album-wrap p{
+  margin:0;
 }
 
 </style>
@@ -360,12 +373,15 @@ flex-direction: column;
 </span>
 </div>
 
-<dialog id="popup-book" class="popup">
-<h4 tabindex="-1" autofocus>올해의 소설</h4>
-  <h2>작별하지 않는다</h2>
-
-<h4>올해의 비소설</h4>
-  <h2>낭만적 우정과 무가치한 연애들</h2>
+<dialog id="popup-book" class="popup popup-wide">
+<h2 tabindex="-1" autofocus>소설</h2>
+<div class="book-wrap">
+  <img style="height:200px;" src="https://contents.kyobobook.co.kr/sih/fit-in/400x0/pdt/9788954682152.jpg?t=2997952">
+</div>
+<h2 style=" margin-top:1rem;">인문</h2>
+<div class="book-wrap" >
+  <img style="height:200px;" src="https://contents.kyobobook.co.kr/sih/fit-in/400x0/pdt/9788932324470.jpg?t=2997952">
+</div>
 
   <form method="dialog">
     <button class="popup-close">닫기</button>
@@ -382,9 +398,14 @@ flex-direction: column;
 </div>
 
 <dialog id="popup-album" class="popup">
-<h4 tabindex="-1" autofocus>올해의 앨범</h4>
-  <h2>올해의 앨범</h2>
-  <p>여기에 내용을 넣으세요.</p>
+  <div class="album-wrap">
+    <h2 tabindex="-1" autofocus>Day and Night</h2>
+    <img src="https://media.pitchfork.com/photos/6a39559a7da85ddc43e1b0d4/master/pass/Carly-Rae-Jepsen-Day-and-Night.jpeg">
+  </div>
+  <div class="album-wrap" style="margin-top:1.5rem;">
+    <h2>Petal</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg6k_m06FNNmPMeC_xbNHvgPr9zs4tbd6pQNONRwibAg&s">
+  </div>
   <form method="dialog">
     <button class="popup-close">닫기</button>
   </form>
@@ -423,6 +444,9 @@ flex-direction: column;
 <dialog id="popup-play" class="popup">
 <h4 tabindex="-1" autofocus>올해의 플레이</h4>
   <h2>올해의 플레이</h2>
+  <video class="my-video" controls playsinline preload="metadata">
+    <source src="/GoldenPotatoAwards/media/아이헨발데대첩.mp4" type="video/mp4">
+  </video>
   <p>아이헨발데 대첩</p>
   
   <form method="dialog">
