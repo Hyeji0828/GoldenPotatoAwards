@@ -257,13 +257,19 @@ flex-direction: column;
   width: min(800px, 100%);
   margin: 0 auto;
 }
-.video iframe {
-  display: block;
+.video iframe{
   width: 100%;
-  aspect-ratio: 16 / 9;    /* 화면에 맞춰 비율 유지 */
-  border: 0;
-  border-radius: 12px;
+  height: 100%;
+  aspect-ratio: auto;
 }
+.media-video {
+  display: block;
+  max-width: 100%;
+  max-height: 45vh;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
 .book-wrap{
   display:flex;
   flex-direction: row;
@@ -424,9 +430,11 @@ flex-direction: column;
 <h4 tabindex="-1" autofocus>올해의 영상</h4>
   <h2>오버워치의 여자들</h2>
   <div class="video">
-  <iframe src="https://www.youtube.com/embed/FOC02qVjj_o?si=AmcUQLJz888uCWRs" title="오버워치의 여자들" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <video class="media-video" controls playsinline preload="metadata">
+    <source src="/GoldenPotatoAwards/media/Women of Overwatch.mp4" type="video/mp4">
+  </video>  
   </div>
-  <p>제가 만들었지만 너무 잘 만든거 같애욤 ㅎㅎ</p>
+  <p>Hit'em where it hurts!</p>
   <form method="dialog">
     <button class="popup-close">닫기</button>
   </form>
@@ -443,8 +451,8 @@ flex-direction: column;
 
 <dialog id="popup-play" class="popup">
 <h4 tabindex="-1" autofocus>올해의 플레이</h4>
-  <h2>올해의 플레이</h2>
-  <video class="my-video" controls playsinline preload="metadata">
+  <h2>아이헨발데 대첩</h2>
+  <video class="media-video" controls playsinline preload="metadata">
     <source src="/GoldenPotatoAwards/media/아이헨발데대첩.mp4" type="video/mp4">
   </video>
   <p>아이헨발데 대첩</p>
