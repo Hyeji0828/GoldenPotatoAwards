@@ -452,7 +452,7 @@ flex-direction: column;
   <video class="media-video" controls playsinline preload="metadata">
     <source src="/GoldenPotatoAwards/media/아이헨발데대첩.mp4" type="video/mp4">
   </video>
-  <p>아이헨발데 대첩</p>
+  <p>생전 고인의 개쩔었던 플레이</p>
   
   <form method="dialog">
     <button class="popup-close">닫기</button>
@@ -626,6 +626,20 @@ document.querySelectorAll('[data-popup]').forEach(el => {
   document.querySelectorAll('.popup').forEach(p => {
   p.addEventListener('close', () => {
     p.querySelectorAll('iframe').forEach(f => f.src = f.src);  // 다시 불러와 정지
+  });
+});
+document.querySelectorAll('.popup').forEach(popup => {
+  popup.addEventListener('close', () => {
+    // 직접 넣은 영상: 정지하고 처음으로
+    popup.querySelectorAll('video').forEach(video => {
+      video.pause();
+      video.currentTime = 0;
+    });
+
+    // 유튜브: 다시 불러와서 정지
+    popup.querySelectorAll('iframe').forEach(frame => {
+      frame.src = frame.src;
+    });
   });
 });
 </script>
